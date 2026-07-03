@@ -1,0 +1,115 @@
+<div class="max-w-7xl mx-auto">
+  <div class="grid grid-cols-12 gap-gutter mb-xl">
+    <div class="col-span-12 md:col-span-8">
+      <h2 class="font-headline-xl text-headline-xl text-on-surface mb-xs">Financial Ledger</h2>
+      <p class="font-body-md text-on-surface-variant max-w-2xl">Membership cycles, tournament fees, and equipment payments.</p>
+    </div>
+    <div class="col-span-12 md:col-span-4 flex items-end justify-end">
+      <button (click)="openModal()" class="bg-primary hover:bg-primary/90 text-on-primary-container px-lg py-md font-label-caps text-label-caps shadow-lg flex items-center gap-md">
+        <span class="material-symbols-outlined">add_card</span>
+        Record Payment
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-xl">
+    <div class="bg-surface-container-low border border-outline-variant p-lg">
+      <p class="font-label-caps text-label-caps text-on-surface-variant mb-sm">Monthly Revenue</p>
+      <p class="font-stats-display text-stats-display text-on-surface">$12,450</p>
+    </div>
+    <div class="bg-surface-container-low border border-outline-variant p-lg">
+      <p class="font-label-caps text-label-caps text-on-surface-variant mb-sm">Overdue Fees</p>
+      <p class="font-stats-display text-stats-display text-error">$840</p>
+    </div>
+    <div class="bg-surface-container-low border border-outline-variant p-lg">
+      <p class="font-label-caps text-label-caps text-on-surface-variant mb-sm">Tournament Funds</p>
+      <p class="font-stats-display text-stats-display text-primary">$3,200</p>
+    </div>
+    <div class="bg-surface-container-low border border-outline-variant p-lg">
+      <p class="font-label-caps text-label-caps text-on-surface-variant mb-sm">Active Contracts</p>
+      <p class="font-stats-display text-stats-display text-on-surface">158</p>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="flex gap-xl mb-lg border-b border-outline-variant">
+    <button (click)="switchTab('fees')" class="relative pb-md font-label-caps text-label-caps" [ngClass]="activeTab === 'fees' ? 'text-primary' : 'text-on-surface-variant'">
+      Monthly Fees
+      <span class="absolute -bottom-[1px] left-0 w-full h-[2px] bg-primary" *ngIf="activeTab === 'fees'"></span>
+    </button>
+    <button (click)="switchTab('tournaments')" class="relative pb-md font-label-caps text-label-caps" [ngClass]="activeTab === 'tournaments' ? 'text-primary' : 'text-on-surface-variant'">
+      Tournaments
+      <span class="absolute -bottom-[1px] left-0 w-full h-[2px] bg-primary" *ngIf="activeTab === 'tournaments'"></span>
+    </button>
+  </div>
+
+  <!-- Fees table -->
+  <div *ngIf="activeTab === 'fees'" class="bg-surface-container border border-outline-variant">
+    <div class="grid grid-cols-12 gap-md px-lg py-md border-b border-outline-variant bg-surface-container-high">
+      <div class="col-span-4 font-label-caps text-label-caps text-on-surface-variant">Student</div>
+      <div class="col-span-2 font-label-caps text-label-caps text-on-surface-variant">Rank</div>
+      <div class="col-span-2 font-label-caps text-label-caps text-on-surface-variant">Due Date</div>
+      <div class="col-span-2 font-label-caps text-label-caps text-on-surface-variant">Amount</div>
+      <div class="col-span-2 font-label-caps text-label-caps text-on-surface-variant">Status</div>
+    </div>
+    <div class="divide-y divide-outline-variant/30">
+      <div class="grid grid-cols-12 gap-md px-lg py-md items-center hover:bg-surface-container-highest transition-colors" *ngFor="let r of rows">
+        <div class="col-span-4 flex items-center gap-md">
+          <div class="w-8 h-8 bg-surface-variant rounded-full flex items-center justify-center text-[10px] font-bold">{{ r.initials }}</div>
+          <span class="font-body-md text-on-surface">{{ r.name }}</span>
+        </div>
+        <div class="col-span-2"><span class="px-sm py-xs text-[10px] font-label-caps rounded-full" [ngClass]="r.beltColorClass">{{ r.belt }}</span></div>
+        <div class="col-span-2 font-body-md text-xs" [ngClass]="r.status === 'Overdue' ? 'text-error' : 'text-on-surface-variant'">{{ r.dueDate }}</div>
+        <div class="col-span-2 font-body-md text-sm text-on-surface font-bold">{{ r.amount }}</div>
+        <div class="col-span-2 flex items-center justify-between">
+          <span class="flex items-center gap-xs text-[10px] font-label-caps"
+                [ngClass]="{'text-primary': r.status === 'Paid', 'text-error': r.status === 'Overdue', 'text-on-secondary-container': r.status === 'Pending'}">
+            <span class="w-1.5 h-1.5 rounded-full" [ngClass]="{'bg-primary': r.status === 'Paid', 'bg-error animate-pulse': r.status === 'Overdue', 'bg-secondary': r.status === 'Pending'}"></span>
+            {{ r.status | uppercase }}
+          </span>
+          <button *ngIf="r.status !== 'Paid'" (click)="sendReminder(r)" class="text-[10px] font-label-caps text-primary hover:underline">Remind</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tournaments (placeholder) -->
+  <div *ngIf="activeTab === 'tournaments'" class="bg-surface-container border border-outline-variant p-xl text-center text-on-surface-variant">
+    Tournament fee tracking — same pattern as Monthly Fees, hook up when needed.
+  </div>
+</div>
+
+<!-- Record Payment Modal -->
+<div class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-md" *ngIf="showModal">
+  <div class="bg-surface border border-outline-variant w-full max-w-md p-lg shadow-2xl">
+    <div class="flex justify-between items-center mb-xl">
+      <h4 class="font-headline-md text-headline-md text-on-surface">Record Payment</h4>
+      <button (click)="closeModal()" class="text-on-surface-variant hover:text-primary transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="space-y-lg">
+      <div class="space-y-xs">
+        <label class="font-label-caps text-[10px] text-on-surface-variant">Student</label>
+        <select class="w-full bg-surface-container-low border border-outline-variant text-on-surface font-body-md p-md focus:border-primary outline-none">
+          <option>Select student...</option>
+          <option *ngFor="let r of rows">{{ r.name }}</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-md">
+        <div class="space-y-xs">
+          <label class="font-label-caps text-[10px] text-on-surface-variant">Amount</label>
+          <input class="w-full bg-surface-container-low border border-outline-variant text-on-surface font-body-md p-md focus:border-primary outline-none" placeholder="0.00" type="number"/>
+        </div>
+        <div class="space-y-xs">
+          <label class="font-label-caps text-[10px] text-on-surface-variant">Date</label>
+          <input class="w-full bg-surface-container-low border border-outline-variant text-on-surface font-body-md p-md focus:border-primary outline-none" type="date"/>
+        </div>
+      </div>
+      <button (click)="confirmPayment()" class="w-full bg-primary text-on-primary-container font-label-caps text-label-caps py-md hover:brightness-110 transition-all">
+        Confirm Transaction
+      </button>
+    </div>
+  </div>
+</div>

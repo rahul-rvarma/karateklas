@@ -1,0 +1,79 @@
+<div class="bg-background text-on-surface font-body-md min-h-screen">
+  <!-- SideNavBar -->
+  <aside class="fixed left-0 top-0 bottom-0 hidden md:flex flex-col h-screen z-50 bg-surface w-64 border-r border-outline-variant">
+    <div class="px-lg py-xl border-b border-outline-variant">
+      <h1 class="font-label-caps text-label-caps tracking-widest text-primary">KarateKlas</h1>
+      <div class="mt-lg flex items-center gap-md">
+        <div class="w-10 h-10 rounded-full border border-primary flex items-center justify-center bg-surface-container-high text-primary font-bold text-sm">
+          SK
+        </div>
+        <div>
+          <p class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-tighter">Studio Profile</p>
+          <p class="font-headline-md text-[14px] font-bold">Sensei Admin</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-grow py-lg space-y-xs overflow-y-auto">
+      <a *ngFor="let item of navItems"
+         [routerLink]="item.path"
+         routerLinkActive="text-on-surface border-primary bg-surface-container-high"
+         [routerLinkActiveOptions]="{ exact: false }"
+         class="flex items-center gap-md px-lg py-sm text-on-surface-variant border-l-4 border-transparent hover:bg-surface-container hover:text-on-surface transition-colors duration-200">
+        <span class="material-symbols-outlined">{{ item.icon }}</span>
+        <span class="font-label-caps text-label-caps">{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="px-lg py-md mb-md">
+      <button routerLink="/students" class="w-full bg-primary-container text-on-primary-container font-label-caps text-label-caps py-md rounded hover:bg-primary transition-all active:scale-95 duration-150">
+        Add Student
+      </button>
+    </div>
+
+    <div class="border-t border-outline-variant py-md">
+      <a routerLink="/login" class="flex items-center gap-md px-lg py-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-200">
+        <span class="material-symbols-outlined">logout</span>
+        <span class="font-label-caps text-label-caps">Sign Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="md:ml-64 min-h-screen flex flex-col">
+    <!-- TopAppBar -->
+    <header class="sticky top-0 right-0 w-full z-40 flex justify-between items-center px-lg py-md bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+      <div class="flex items-center gap-lg">
+        <span class="font-label-caps text-label-caps text-primary font-bold text-xl">DojoManager Pro</span>
+      </div>
+      <div class="flex items-center gap-md">
+        <div class="relative group hidden sm:block">
+          <input class="bg-surface-container-low border border-outline px-md py-xs rounded text-sm w-64 focus:outline-none focus:ring-1 focus:ring-primary transition-all text-on-surface" placeholder="Search students..." type="text"/>
+          <span class="material-symbols-outlined absolute right-2 top-1.5 text-on-surface-variant text-sm">search</span>
+        </div>
+        <button routerLink="/attendance" class="bg-primary-container text-on-primary-container font-label-caps text-label-caps px-md py-xs rounded hover:bg-primary transition-all active:scale-95">
+          Log Attendance
+        </button>
+        <div class="flex gap-sm ml-sm">
+          <span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">notifications</span>
+          <span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">account_circle</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="p-lg flex-grow space-y-lg pb-24 md:pb-lg">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+
+  <!-- Mobile bottom nav -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface/95 backdrop-blur-md border-t border-outline-variant flex justify-around items-center px-md z-50">
+    <a *ngFor="let item of navItems"
+       [routerLink]="item.path"
+       routerLinkActive="text-primary"
+       class="flex flex-col items-center text-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]">{{ item.icon }}</span>
+      <span class="font-label-caps text-[9px]">{{ item.label }}</span>
+    </a>
+  </nav>
+</div>

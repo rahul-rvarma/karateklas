@@ -1,0 +1,45 @@
+<div class="max-w-7xl mx-auto space-y-lg">
+  <div class="bg-surface-container border border-outline-variant p-lg" *ngIf="!metaVerified">
+    <p class="flex items-center gap-xs text-on-surface font-bold mb-1">
+      <span class="w-2 h-2 rounded-full bg-error"></span> Meta Business verification pending
+    </p>
+    <p class="text-on-surface-variant text-sm">Reminders and bills can't send until verification completes — see MOU Section 6.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+    <div class="lg:col-span-8 bg-surface-container border border-outline-variant">
+      <div class="px-lg py-md border-b border-outline-variant">
+        <h2 class="font-label-caps text-label-caps">Message Log</h2>
+      </div>
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-surface-container-highest border-b border-outline-variant">
+            <th class="px-lg py-md font-label-caps text-label-caps text-on-surface">Student</th>
+            <th class="px-lg py-md font-label-caps text-label-caps text-on-surface">Type</th>
+            <th class="px-lg py-md font-label-caps text-label-caps text-on-surface">Sent</th>
+            <th class="px-lg py-md font-label-caps text-label-caps text-on-surface">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-outline-variant/30" *ngFor="let l of logs">
+            <td class="px-lg py-md font-bold text-on-surface">{{ l.name }}</td>
+            <td class="px-lg py-md text-on-surface-variant text-sm">{{ l.type }}</td>
+            <td class="px-lg py-md text-on-surface-variant text-sm">{{ l.time }}</td>
+            <td class="px-lg py-md">
+              <span class="text-[11px] font-label-caps uppercase" [ngClass]="l.status === 'Failed' ? 'text-error' : 'text-primary'">{{ l.status }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lg:col-span-4 bg-surface-container border border-outline-variant p-lg">
+      <h2 class="font-label-caps text-label-caps mb-md">Send Reminders</h2>
+      <p class="text-on-surface-variant text-sm mb-lg">Sends the approved "Fee Due" template to every student marked Due this month.</p>
+      <button (click)="sendAllReminders()" [disabled]="!metaVerified"
+              class="w-full bg-primary-container text-on-primary-container font-label-caps text-label-caps py-md hover:bg-primary transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+        Send Fee Reminders
+      </button>
+    </div>
+  </div>
+</div>

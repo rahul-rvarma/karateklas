@@ -1,0 +1,101 @@
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+  <!-- Weekly schedule sidebar -->
+  <div class="lg:col-span-4 flex flex-col gap-gutter">
+    <div class="bg-surface-container border border-outline-variant rounded-xl p-md">
+      <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-md">Weekly Schedule</h3>
+      <div class="flex flex-col gap-sm">
+        <div class="p-md bg-surface-container-highest border-l-4 border-primary rounded-r-lg">
+          <div class="flex justify-between mb-xs">
+            <span class="font-label-caps text-label-caps text-primary">MON • 4:40 PM</span>
+            <span class="px-sm py-[2px] bg-primary/20 text-primary text-[10px] rounded font-bold uppercase">In Progress</span>
+          </div>
+          <h4 class="font-headline-md text-headline-md text-on-surface mb-1">Advanced Kata</h4>
+          <p class="font-body-md text-sm text-on-surface-variant">Sensei Ishikawa • Studio A</p>
+        </div>
+        <div class="p-md bg-surface-container-low border-l-4 border-outline-variant rounded-r-lg opacity-70">
+          <div class="flex justify-between mb-xs">
+            <span class="font-label-caps text-label-caps text-on-surface-variant">WED • 4:40 PM</span>
+            <span class="px-sm py-[2px] bg-tertiary-container/30 text-tertiary-fixed text-[10px] rounded font-bold uppercase">Scheduled</span>
+          </div>
+          <h4 class="font-headline-md text-headline-md text-on-surface mb-1">Youth Kumite</h4>
+          <p class="font-body-md text-sm text-on-surface-variant">Instructor Chen • Studio B</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface-container border border-outline-variant rounded-xl p-md">
+      <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-sm">Biometric Device</h3>
+      <p class="flex items-center gap-xs text-on-surface text-sm mb-1">
+        <span class="w-2 h-2 rounded-full bg-green-500"></span> Device online
+      </p>
+      <p class="text-on-surface-variant text-xs">Check-ins post to <code class="bg-surface-container-lowest px-1 rounded">/attendanceWebhook</code> automatically.</p>
+    </div>
+  </div>
+
+  <!-- Attendance logger -->
+  <div class="lg:col-span-8 flex flex-col gap-gutter">
+    <div class="bg-surface-container border border-outline-variant rounded-xl flex flex-col h-full">
+      <div class="p-lg border-b border-outline-variant flex flex-col md:flex-row md:items-center justify-between gap-md">
+        <div>
+          <div class="flex items-center gap-sm mb-xs">
+            <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+            <span class="font-label-caps text-label-caps text-primary uppercase">Current Session: In Progress</span>
+          </div>
+          <h3 class="font-headline-lg text-on-surface">Advanced Kata Class</h3>
+          <div class="flex gap-md mt-xs text-on-surface-variant text-sm">
+            <span class="flex items-center gap-xs"><span class="material-symbols-outlined text-base">schedule</span> 4:40 PM - 6:40 PM</span>
+            <span class="flex items-center gap-xs"><span class="material-symbols-outlined text-base">person</span> {{ roster.length }} Enrolled</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-sm">
+          <div class="text-right hidden md:block">
+            <p class="text-label-caps text-on-surface-variant text-[10px]">ATTENDANCE</p>
+            <p class="font-headline-md text-primary">{{ presentCount }}/{{ roster.length }}</p>
+          </div>
+          <button (click)="submitLog()" class="px-lg py-md bg-on-surface text-inverse-on-surface font-label-caps text-label-caps rounded-lg hover:bg-on-surface-variant transition-colors">
+            Submit Log
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low border-b border-outline-variant">
+              <th class="px-lg py-md font-label-caps text-label-caps text-on-surface-variant">Student</th>
+              <th class="px-lg py-md font-label-caps text-label-caps text-on-surface-variant">Rank</th>
+              <th class="px-lg py-md font-label-caps text-label-caps text-on-surface-variant">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant/30">
+            <tr class="hover:bg-surface-container-highest transition-colors" *ngFor="let r of roster">
+              <td class="px-lg py-md">
+                <p class="font-body-md text-on-surface font-semibold">{{ r.name }}</p>
+                <p class="text-xs text-on-surface-variant">ID: #{{ r.id }}</p>
+              </td>
+              <td class="px-lg py-md">
+                <span class="inline-flex items-center px-sm py-[2px] bg-[#1a1a1a] border border-[#2D2D2D] rounded-full text-[10px] font-bold text-on-background">
+                  {{ r.belt | uppercase }}
+                </span>
+              </td>
+              <td class="px-lg py-md">
+                <div class="flex gap-xs">
+                  <button (click)="mark(r, 'present')"
+                          class="px-md py-xs rounded border text-xs font-label-caps transition-all"
+                          [ngClass]="r.state === 'present' ? 'bg-primary-container text-on-primary-container border-primary-container' : 'bg-surface-container border-outline-variant hover:border-primary-container'">
+                    Present
+                  </button>
+                  <button (click)="mark(r, 'absent')"
+                          class="px-md py-xs rounded border text-xs font-label-caps transition-all"
+                          [ngClass]="r.state === 'absent' ? 'bg-error-container text-on-error-container border-error-container' : 'bg-surface-container border-outline-variant hover:border-error'">
+                    Absent
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

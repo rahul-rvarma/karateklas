@@ -1,0 +1,99 @@
+<div class="max-w-7xl mx-auto space-y-lg">
+  <!-- Stats Overview -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+    <div class="bg-surface-container border border-outline-variant p-lg" *ngFor="let s of stats">
+      <p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">{{ s.label }}</p>
+      <p class="font-stats-display text-stats-display text-primary">{{ s.value }}</p>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+    <!-- Today's Sessions -->
+    <div class="lg:col-span-8 bg-surface-container border border-outline-variant">
+      <div class="px-lg py-md border-b border-outline-variant flex justify-between items-center">
+        <h2 class="font-label-caps text-label-caps">Today's Sessions</h2>
+        <a routerLink="/attendance" class="font-label-caps text-[10px] text-primary hover:underline">Log attendance →</a>
+      </div>
+      <div class="p-lg space-y-md">
+        <div class="flex items-center gap-lg p-md border border-outline-variant bg-surface hover:bg-surface-container-high transition-colors"
+             *ngFor="let session of todaySessions"
+             [class.opacity-70]="session.status === 'scheduled'">
+          <div class="w-16 flex flex-col items-center flex-shrink-0">
+            <span class="font-label-caps text-[12px] text-on-surface">{{ session.time }}</span>
+            <div class="w-px h-8 bg-outline-variant my-1"></div>
+            <span class="font-label-caps text-[10px] text-on-surface-variant">{{ session.endTime }}</span>
+          </div>
+          <div class="flex-1">
+            <h3 class="font-headline-md text-[18px]">{{ session.name }}</h3>
+            <p class="font-body-md text-[14px] text-on-surface-variant flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[14px]">person</span> {{ session.expected }} Students expected
+            </p>
+          </div>
+          <button *ngIf="session.status === 'live'" routerLink="/attendance"
+                  class="bg-primary text-on-primary px-lg py-sm font-label-caps text-label-caps hover:scale-105 transition-transform">
+            Log Attendance
+          </button>
+          <button *ngIf="session.status === 'scheduled'" disabled
+                  class="border border-outline-variant text-on-surface-variant px-lg py-sm font-label-caps text-label-caps cursor-not-allowed">
+            Scheduled
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="lg:col-span-4 bg-surface-container border border-outline-variant flex flex-col">
+      <div class="px-lg py-md border-b border-outline-variant">
+        <h2 class="font-label-caps text-label-caps">Recent Activity</h2>
+      </div>
+      <div class="p-lg flex-1 space-y-lg">
+        <div class="flex gap-md" *ngFor="let a of activity">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0" [ngClass]="a.iconColor">
+            <span class="material-symbols-outlined text-[18px]">{{ a.icon }}</span>
+          </div>
+          <div>
+            <p class="font-body-md text-[14px] leading-tight">{{ a.text }}</p>
+            <p class="font-label-caps text-[10px] text-on-surface-variant mt-1">{{ a.time }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Promotion Eligibility -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+    <div class="md:col-span-2 bg-surface-container border border-outline-variant p-lg relative overflow-hidden">
+      <div class="absolute top-0 right-0 p-lg opacity-10">
+        <span class="material-symbols-outlined text-[120px] text-primary">military_tech</span>
+      </div>
+      <div class="relative z-10">
+        <h3 class="font-label-caps text-label-caps text-primary mb-md uppercase">Next Testing Cycle</h3>
+        <p class="font-headline-md mb-sm">18 Students eligible for rank advancement</p>
+        <p class="text-on-surface-variant text-sm mb-lg max-w-md">Students who met attendance and time-in-rank requirements for their next belt testing.</p>
+        <button class="bg-on-surface text-background font-label-caps text-[11px] px-lg py-md hover:bg-primary transition-colors">
+          Generate Eligibility Report
+        </button>
+      </div>
+    </div>
+    <div class="bg-surface-container border border-outline-variant p-lg flex flex-col justify-between">
+      <div>
+        <h3 class="font-label-caps text-label-caps text-on-surface-variant mb-md uppercase">Session Distribution</h3>
+        <div class="space-y-md">
+          <div>
+            <div class="flex justify-between text-[11px] mb-xs font-label-caps"><span>Morning</span><span>22%</span></div>
+            <div class="w-full h-1 bg-outline-variant"><div class="bg-primary h-full" style="width:22%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-xs font-label-caps"><span>Afternoon</span><span>48%</span></div>
+            <div class="w-full h-1 bg-outline-variant"><div class="bg-primary h-full" style="width:48%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-xs font-label-caps"><span>Evening</span><span>30%</span></div>
+            <div class="w-full h-1 bg-outline-variant"><div class="bg-primary h-full" style="width:30%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

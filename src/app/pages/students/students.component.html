@@ -1,0 +1,95 @@
+<div class="max-w-7xl mx-auto space-y-lg">
+  <!-- Filters Bar -->
+  <div class="bg-surface-container-high border border-outline-variant p-md flex flex-wrap items-center justify-between gap-md">
+    <div class="flex items-center gap-md">
+      <div class="flex flex-col">
+        <label class="font-label-caps text-[10px] text-on-surface-variant mb-1">Belt Level</label>
+        <select class="bg-surface-container-lowest border border-outline-variant text-sm px-sm py-1 rounded focus:ring-1 focus:ring-primary text-on-surface">
+          <option>All Belts</option><option>White</option><option>Yellow</option><option>Orange</option>
+          <option>Green</option><option>Blue</option><option>Brown</option><option>Black</option>
+        </select>
+      </div>
+      <div class="flex flex-col">
+        <label class="font-label-caps text-[10px] text-on-surface-variant mb-1">Payment Status</label>
+        <select class="bg-surface-container-lowest border border-outline-variant text-sm px-sm py-1 rounded focus:ring-1 focus:ring-primary text-on-surface">
+          <option>All</option><option>Paid</option><option>Overdue</option>
+        </select>
+      </div>
+    </div>
+    <button (click)="toggleAddForm()" class="flex items-center gap-1 px-md py-2 bg-primary-container text-on-primary-container font-label-caps text-[11px] hover:bg-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">{{ showAddForm ? 'close' : 'add' }}</span>
+      {{ showAddForm ? 'Cancel' : 'Add Student' }}
+    </button>
+  </div>
+
+  <!-- Add Student Form -->
+  <div class="bg-surface-container border border-outline-variant p-lg" *ngIf="showAddForm">
+    <h3 class="font-headline-md mb-md">New Student</h3>
+    <p class="text-on-surface-variant text-sm mb-md">Wires up to <code class="bg-surface-container-lowest px-1 rounded">POST /students</code> once Firestore is connected.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+      <input class="bg-surface-container-lowest border border-outline-variant px-md py-sm text-sm rounded focus:ring-1 focus:ring-primary text-on-surface" placeholder="Full name" />
+      <input class="bg-surface-container-lowest border border-outline-variant px-md py-sm text-sm rounded focus:ring-1 focus:ring-primary text-on-surface" placeholder="Belt level" />
+      <input class="bg-surface-container-lowest border border-outline-variant px-md py-sm text-sm rounded focus:ring-1 focus:ring-primary text-on-surface" placeholder="Phone (for WhatsApp)" />
+      <input class="bg-surface-container-lowest border border-outline-variant px-md py-sm text-sm rounded focus:ring-1 focus:ring-primary text-on-surface" type="date" />
+    </div>
+    <button (click)="saveStudent()" class="mt-md bg-primary-container text-on-primary-container font-label-caps text-[11px] px-lg py-md hover:bg-primary transition-colors">
+      Save Student
+    </button>
+  </div>
+
+  <!-- Student Directory Table -->
+  <div class="bg-surface-container border border-outline-variant overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-surface-container-highest border-b border-outline-variant">
+            <th class="px-lg py-md font-label-caps text-label-caps text-on-surface">Student Name</th>
+            <th class="px-lg py-md font-label-caps text-label-caps text-on-surface">Belt Level</th>
+            <th class="px-lg py-md font-label-caps text-label-caps text-on-surface">Enrollment</th>
+            <th class="px-lg py-md font-label-caps text-label-caps text-on-surface">Session</th>
+            <th class="px-lg py-md font-label-caps text-label-caps text-on-surface text-center">Status</th>
+            <th class="px-lg py-md font-label-caps text-label-caps text-on-surface text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-b border-outline-variant/30 hover:bg-surface-bright/10 transition-colors" *ngFor="let s of students">
+            <td class="px-lg py-md">
+              <div class="flex items-center gap-md">
+                <div class="w-10 h-10 bg-surface-container-highest rounded border border-outline-variant flex items-center justify-center text-primary font-bold">
+                  {{ s.name.charAt(0) }}
+                </div>
+                <div>
+                  <p class="font-body-md font-bold text-on-surface">{{ s.name }}</p>
+                  <p class="text-[12px] text-on-surface-variant font-mono">ID: {{ s.id }}</p>
+                </div>
+              </div>
+            </td>
+            <td class="px-lg py-md"><span class="belt-badge py-1 px-3 rounded-full text-[11px] uppercase font-bold tracking-wide" [ngClass]="s.beltColorClass">{{ s.belt }}</span></td>
+            <td class="px-lg py-md text-on-surface-variant text-sm">{{ s.enrollment }}</td>
+            <td class="px-lg py-md">
+              <p class="text-sm text-on-surface">{{ s.session }}</p>
+              <p class="text-[11px] text-on-surface-variant">{{ s.classType }}</p>
+            </td>
+            <td class="px-lg py-md text-center">
+              <span class="inline-block w-2 h-2 rounded-full mr-2" [ngClass]="s.active ? 'bg-green-500' : 'bg-on-surface-variant opacity-50'"></span>
+              <span class="text-[11px] font-label-caps uppercase" [ngClass]="s.active ? 'text-green-500' : 'text-on-surface-variant opacity-50'">{{ s.active ? 'Active' : 'Inactive' }}</span>
+            </td>
+            <td class="px-lg py-md text-right">
+              <div class="flex items-center justify-end gap-md">
+                <a routerLink="/whatsapp" class="text-on-surface-variant hover:text-green-500 transition-colors">
+                  <span class="material-symbols-outlined text-[20px]">chat</span>
+                </a>
+                <button class="text-on-surface-variant hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bg-surface-container-highest border-t border-outline-variant px-lg py-md flex items-center justify-between">
+      <p class="text-on-surface-variant text-[12px] font-label-caps">Showing {{ students.length }} of {{ students.length }} students</p>
+    </div>
+  </div>
+</div>
